@@ -1,0 +1,100 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared weekly Renovate preset for niklas-heer repositories",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Berlin",
+  "schedule": ["before 6am on Sunday"],
+  "minimumReleaseAge": "5 days",
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 2,
+  "labels": ["maintenance", "dependencies"],
+  "automerge": false,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["maintenance", "security"],
+    "minimumReleaseAge": "0 days"
+  },
+  "nix": {
+    "enabled": true
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Dagger engine version pinned in dagger.json (the value keeps its v prefix, for example v0.21.9)",
+      "managerFilePatterns": ["/(^|/)dagger\\.json$/"],
+      "matchStrings": ["\"engineVersion\"\\s*:\\s*\"(?<currentValue>v\\d+\\.\\d+\\.\\d+)\""],
+      "depNameTemplate": "dagger/dagger",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Update the Rust toolchain pins together so rust-toolchain.toml and mise stay in step",
+      "matchDepNames": ["rust"],
+      "groupName": "rust-toolchain"
+    },
+    {
+      "description": "Update the Dagger engine and CLI pins together so dagger.json and mise stay in step",
+      "matchDepNames": ["dagger", "dagger/dagger"],
+      "groupName": "dagger"
+    },
+    {
+      "description": "Group non-major Cargo patch updates",
+      "matchManagers": ["cargo"],
+      "matchUpdateTypes": ["patch"],
+      "groupName": "cargo non-major"
+    },
+    {
+      "description": "Group Cargo minor updates only once the crate is 1.0.0 or later; 0.x minor updates stay separate",
+      "matchManagers": ["cargo"],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": ">=1.0.0",
+      "groupName": "cargo non-major"
+    },
+    {
+      "description": "Group non-major Go module patch updates",
+      "matchManagers": ["gomod"],
+      "matchUpdateTypes": ["patch"],
+      "groupName": "gomod non-major"
+    },
+    {
+      "description": "Group Go module minor updates only once the module is 1.0.0 or later; 0.x minor updates stay separate",
+      "matchManagers": ["gomod"],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": ">=1.0.0",
+      "groupName": "gomod non-major"
+    },
+    {
+      "description": "Group non-major npm and Bun patch updates",
+      "matchManagers": ["npm", "bun"],
+      "matchUpdateTypes": ["patch"],
+      "groupName": "npm and bun non-major"
+    },
+    {
+      "description": "Group npm and Bun minor updates only once the package is 1.0.0 or later; 0.x minor updates stay separate",
+      "matchManagers": ["npm", "bun"],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": ">=1.0.0",
+      "groupName": "npm and bun non-major"
+    },
+    {
+      "description": "Group non-major GitHub Actions patch updates",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["patch"],
+      "groupName": "github-actions non-major"
+    },
+    {
+      "description": "Group GitHub Actions minor updates only once the action is 1.0.0 or later; 0.x minor updates stay separate",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": ">=1.0.0",
+      "groupName": "github-actions non-major"
+    },
+    {
+      "description": "Keep major updates in their own pull requests and label them as breaking",
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["breaking"]
+    }
+  ]
+}
