@@ -26,12 +26,21 @@
       "depNameTemplate": "dagger/dagger",
       "datasourceTemplate": "github-releases",
       "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Rust MSRV pinned as rust-version in Cargo.toml",
+      "managerFilePatterns": ["/(^|/)Cargo\\.toml$/"],
+      "matchStrings": ["(?m)^rust-version\\s*=\\s*\"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
+      "depNameTemplate": "rust-lang/rust",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
     {
-      "description": "Update the Rust toolchain pins together so rust-toolchain.toml and mise stay in step",
-      "matchDepNames": ["rust"],
+      "description": "Update the Rust toolchain pins together so rust-toolchain.toml, mise.toml, and Cargo.toml rust-version stay in step",
+      "matchDepNames": ["rust", "rust-lang/rust"],
       "groupName": "rust-toolchain"
     },
     {
