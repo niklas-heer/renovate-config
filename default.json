@@ -39,16 +39,6 @@
   ],
   "packageRules": [
     {
-      "description": "Update the Rust toolchain pins together so rust-toolchain.toml, mise.toml, and Cargo.toml rust-version stay in step",
-      "matchDepNames": ["rust", "rust-lang/rust"],
-      "groupName": "rust-toolchain"
-    },
-    {
-      "description": "Update the Dagger engine and CLI pins together so dagger.json and mise stay in step",
-      "matchDepNames": ["dagger", "dagger/dagger"],
-      "groupName": "dagger"
-    },
-    {
       "description": "Group non-major Cargo patch updates",
       "matchManagers": ["cargo"],
       "matchUpdateTypes": ["patch"],
@@ -99,6 +89,16 @@
       "matchUpdateTypes": ["minor"],
       "matchCurrentVersion": ">=1.0.0",
       "groupName": "github-actions non-major"
+    },
+    {
+      "description": "Update the Rust toolchain pins together so rust-toolchain.toml, mise.toml, and Cargo.toml rust-version stay in step",
+      "matchDepNames": ["rust", "rust-lang/rust"],
+      "groupName": "rust-toolchain"
+    },
+    {
+      "description": "Update all Dagger pins together so dagger.json, mise.toml, and GitHub Actions stay in step",
+      "matchDepNames": ["dagger", "dagger/dagger"],
+      "groupName": "dagger"
     },
     {
       "description": "Keep major updates in their own pull requests and label them as breaking",
