@@ -2,7 +2,7 @@
 
 A shared [Renovate](https://docs.renovatebot.com/) preset for my repositories. It runs once a week, waits five days before it proposes a new release, and groups related updates so each review covers one coherent change.
 
-## Use the preset
+## Install the preset
 
 Add `.github/renovate.json` to the repository:
 
@@ -14,6 +14,19 @@ Add `.github/renovate.json` to the repository:
 ```
 
 Renovate reads the preset from this repository's `default.json`. Repositories do not copy the rules. Changes here apply to every repository that extends the preset.
+
+## Usage example
+
+Settings in the repository's own `renovate.json` override the preset. This repository keeps the preset but runs on Saturday and leaves the `examples/` directory alone:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>niklas-heer/renovate-config"],
+  "schedule": ["before 6am on Saturday"],
+  "ignorePaths": ["examples/**"]
+}
+```
 
 ## What the preset does
 
@@ -39,11 +52,13 @@ Create the `maintenance` and `dependencies` labels in the repository, or Renovat
 
 ## Check the preset
 
-Validate the preset file with Renovate's validator:
+The **Validate** workflow runs Renovate's validator on every push and pull request. Run the same check locally:
 
 ```sh
-npx --package renovate renovate-config-validator default.json
+npx --yes --package renovate@45.43.9 -- renovate-config-validator --strict --no-global default.json
 ```
+
+The command fails on unknown or misspelled options. `--no-global` checks the file as repository configuration, which is how Renovate reads a preset.
 
 ## License
 
